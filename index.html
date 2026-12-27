@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DMF/DEC-v24 — Diagramas de Esforços · Viga Contínua</title>
+<link rel="stylesheet" href="DMF_DEC-v24.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     HEADER — Controles globais
+     ═══════════════════════════════════════ -->
+<header>
+  <div class="logo">DMF/DEC-v24</div>
+  <h1><strong>Diagramas de Esforços</strong> · Viga Contínua</h1>
+
+  <div class="header-card">
+    <div class="hgroup">
+      <label>Vãos</label>
+      <button class="hbtn" onclick="setSpans(1)">1</button>
+      <button class="hbtn" onclick="setSpans(2)">2</button>
+      <button class="hbtn active-accent" onclick="setSpans(3)">3</button>
+      <button class="hbtn" onclick="setSpans(4)">4</button>
+      <button class="hbtn" onclick="setSpans(5)">5</button>
+      <button class="hbtn" onclick="setSpans(6)">6</button>
+    </div>
+  </div>
+
+  <div class="header-card">
+    <div class="hgroup" id="diagram-toggle">
+      <label>Diagrama</label>
+      <button class="hbtn active-cyan" onclick="setDiagram('moment')" id="btn-moment">Momentos</button>
+      <button class="hbtn"            onclick="setDiagram('shear')"  id="btn-shear">Cortante</button>
+      <button class="hbtn"            onclick="setDiagram('deflection')" id="btn-deflection">Flechas</button>
+    </div>
+  </div>
+
+  <div class="header-card">
+    <div class="hgroup">
+      <label>Tema</label>
+      <button class="hbtn" onclick="setTheme('light')" id="btn-theme-light">Claro</button>
+      <button class="hbtn" onclick="setTheme('dark')"  id="btn-theme-dark">Escuro</button>
+    </div>
+  </div>
+
+  <div class="header-card">
+    <div class="hgroup">
+      <label>Cargas</label>
+      <button class="hbtn" onclick="toggleLoads()" id="btn-toggle-loads">Ocultar</button>
+      <button class="hbtn btn-clear" onclick="clearLoads()" title="Zerar todos os carregamentos">
+        ZERAR
+      </button>
+    </div>
+  </div>
+
+  <div class="header-card">
+    <div class="hgroup">
+      <label>Unidade</label>
+      <button class="hbtn"            onclick="setUnit('kN')" id="btn-kn">kN</button>
+      <button class="hbtn active-blue" onclick="setUnit('tf')" id="btn-tf">tf</button>
+    </div>
+  </div>
+
+</header>
+
+<!-- ═══════════════════════════════════════
+     ABAS de entrada de dados
+     ═══════════════════════════════════════ -->
+<div class="tabs" id="tabs">
+  <button class="active" onclick="switchTab(event, 'tab-supports')">Comprimentos &amp; Apoios</button>
+  <button onclick="switchTab(event, 'tab-dist')">Cargas Distribuídas</button>
+  <button onclick="switchTab(event, 'tab-point')">Cargas Pontuais</button>
+  <button onclick="switchTab(event, 'tab-section')">Seção &amp; Material</button>
+  <button onclick="switchTab(event, 'tab-deflection')">Flechas</button>
+</div>
+
+<!-- Painéis gerados dinamicamente por buildPanels() -->
+<div class="panel active" id="tab-supports"></div>
+<div class="panel"        id="tab-dist"></div>
+<div class="panel"        id="tab-point"></div>
+<div class="panel"        id="tab-section"></div>
+<div class="panel"        id="tab-deflection"></div>
+
+<!-- ═══════════════════════════════════════
+     BARRA DE RESULTADOS
+     ═══════════════════════════════════════ -->
+<div class="results-row">
+  <div class="results-bar" id="results-bar"></div>
+  <div class="legend legend-results" id="legend-box">
+    <span><span class="dot" style="background:var(--cyan)"></span>M+ tração ↓</span>
+    <span><span class="dot" style="background:var(--red)"></span>M− tração ↑</span>
+    <span style="color:var(--text-dim)" id="legend-unit">tf · tf·m</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     DIAGRAMA SVG
+     ═══════════════════════════════════════ -->
+<div class="diagram-area" id="diagram-area">
+  <svg id="beam-svg" viewBox="0 0 1000 440"></svg>
+  <div class="load-table" id="load-table"></div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SCRIPTS — ordem de dependência:
+       1. engine  (cálculo puro, sem dependências)
+       2. render  (SVG + tooltip, depende de engine e estado)
+       3. ui      (estado + init, define globals e chama draw())
+     ═══════════════════════════════════════ -->
+<script src="DMF_DEC-v24-engine.js"></script>
+<script src="DMF_DEC-v24-render.js"></script>
+<script src="DMF_DEC-v24-ui.js"></script>
+
+</body>
+</html>
